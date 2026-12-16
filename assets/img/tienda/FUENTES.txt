@@ -1,0 +1,8 @@
+Fotos de la tienda demo, tomadas de Wikimedia Commons (CC0 / dominio público; no requieren atribución).
+hero.jpg               https://commons.wikimedia.org/wiki/File:Flower_Bouquet_(40780).jpg
+rosas.jpg              https://commons.wikimedia.org/wiki/File:Red_roses_(Rosa)_bouquet_in_flower_shop_01.jpg
+tulipanes.jpg          https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_(Unsplash).jpg
+rosas-sol.jpg          https://commons.wikimedia.org/wiki/File:Bouquet_of_red_and_yellow_roses.jpg
+tulipanes-blancos.jpg  https://commons.wikimedia.org/wiki/File:Tulip_Bouquet_(141139731).jpeg
+jardin.jpg             https://commons.wikimedia.org/wiki/File:Mixed_Flower_Power.jpg
+lilis.jpg              https://commons.wikimedia.org/wiki/File:Liliomcsokor.jpg

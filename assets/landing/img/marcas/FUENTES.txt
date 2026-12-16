@@ -1,0 +1,8 @@
+Logotipos propiedad de sus respectivos dueños. Se usan solo para identificar la tecnología o servicio.
+pey.svg         https://docs.pey.mx/img/logo.svg
+codi.png        https://www.codi.org.mx/img/recursos/03-header-logo.png
+fastapi.svg     https://fastapi.tiangolo.com/img/logo-margin/logo-teal.svg
+postgresql.png  https://www.postgresql.org/media/img/about/press/elephant.png (reducido)
+whatsapp.svg    Bootstrap Icons
+openrouter.svg  extensión Copilot de VS Code
+php.svg         copia local de otro proyecto

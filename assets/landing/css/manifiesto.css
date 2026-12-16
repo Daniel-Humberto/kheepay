@@ -1,0 +1,157 @@
+/* Khee Pay · Visión, Misión y Filosofía (se carga después de landing.css y conocenos.css).
+   Reutiliza las piezas del sitio (hive, sheet, tile, path, principles, whatif, table); aquí solo va lo que falta. */
+
+/* Desplegable de Conócenos en la barra de escritorio */
+.nav-dd { position: relative; display: inline-flex; }
+.nav-dd-panel { position: absolute; top: 100%; left: 50%; z-index: 20; display: none; min-width: 190px; padding: 8px; border-radius: 14px; background: #3B1180; border: 1px solid rgba(255,255,255,.2); box-shadow: 0 18px 40px rgba(14,6,36,.4); transform: translateX(-50%); }
+.nav-dd:hover .nav-dd-panel, .nav-dd:focus-within .nav-dd-panel { display: grid; }
+.nav > nav .nav-dd-panel a { display: flex; gap: 10px; padding: 10px 12px; border-radius: 9px; }
+.nav > nav .nav-dd-panel a:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+.nav > nav .nav-dd-panel [aria-current] { background: rgba(255,255,255,.14); text-decoration: none; }
+.nav > nav .nav-dd-panel .ic { display: block; }
+
+/* Celular: las tres páginas cuelgan de Conócenos dentro del menú */
+.menu-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 0 14px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.menu-panel .menu-sub a:not(.btn) { justify-content: center; padding: 11px 6px; border: 1px solid rgba(255,255,255,.28); border-radius: 11px; font-size: 15.5px; letter-spacing: 0; }
+.menu-panel .menu-sub a:not(.btn):last-child { border-bottom: 1px solid rgba(255,255,255,.28); }
+.menu-panel .menu-sub [aria-current] { background: #fff; color: #5B21B6 !important; }
+.menu-panel a:has(+ .menu-sub) { border-bottom: 0 !important; padding-bottom: 4px !important; }
+
+/* Portada de Visión: tres escalones, del cobro de hoy a lo que sigue */
+.climb { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; height: 330px; }
+.climb svg.line { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255,255,255,.42); stroke-width: 2; stroke-dasharray: 7 8; }
+.climb > div { position: relative; justify-self: center; text-align: center; color: #fff; font-weight: 650; font-size: 16px; }
+.climb > div:nth-of-type(1) { margin-bottom: 0; } .climb > div:nth-of-type(2) { margin-bottom: 95px; } .climb > div:nth-of-type(3) { margin-bottom: 190px; }
+.climb i { display: grid; place-items: center; width: 100px; height: 100px; margin: 0 auto 10px; border-radius: 24px; background: #7340CF; border: 1px solid rgba(255,255,255,.3); }
+.climb > div:nth-of-type(3) i { background: #fff; color: #7C3AED; border: 0; }
+.climb .ic { width: 36px; height: 36px; stroke-width: 1.7; }
+
+/* Portada de Misión: lo que el negocio puede hacer */
+.mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mosaic > li { padding: 22px; border-radius: 22px; background: rgba(46,16,101,.3); border: 1px solid rgba(255,255,255,.24); }
+.mosaic > .wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; }
+.mosaic .ic { width: 30px; height: 30px; color: #fff; stroke-width: 1.7; }
+.mosaic h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; font-size: 19px; color: #fff; }
+.mosaic .wide h3 { margin-top: 0; }
+.about-hero .mosaic p { margin-top: 5px; font-size: 15.5px; line-height: 1.45; color: #EDE9FE; }
+
+/* Portada de Filosofía: muchas piezas posibles, una sola necesaria */
+.pieces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: min(100%, 430px); justify-self: center; }
+.pieces i { aspect-ratio: 1; border-radius: 22px; border: 1.5px dashed rgba(255,255,255,.28); }
+.pieces .lg { grid-column: 2 / 4; grid-row: 2 / 4; display: grid; place-items: center; border: 0; border-radius: 34px; background: #fff; color: #7C3AED; box-shadow: 0 24px 48px rgba(24,6,64,.34); }
+.pieces .lg .kg { width: 52%; height: 52%; }
+
+/* Frase grande */
+.quote { padding: 112px 0; text-align: center; }
+.quote blockquote { margin: 0 auto; max-width: 21em; color: var(--ink); font-size: clamp(28px, 3.6vw, 46px); line-height: 1.18; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+.quote p { margin-top: 22px; color: var(--muted, #625D75); }
+
+/* Visión: lo que queremos asegurar */
+.assure { padding: 112px 0; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 48px; padding: 48px 44px; }
+.trio h3 { margin: 22px 0 8px; }
+.trio p { font-size: 16.5px; }
+.route { padding-bottom: 112px; }
+.tag.next { background: var(--tint); color: var(--primary-d); }
+html[data-theme="dark"] .tag.next { background: rgba(139,92,246,.2); color: #DDD6FE; }
+
+/* Misión: límites y compromisos */
+.limits-band .whatif { margin-top: 0; }
+.limits-band .whatif ul { margin-top: 44px; }
+.promises { border-top: 0; padding: 112px 0; }
+.promises dt .tag { margin-left: auto; background: var(--tint); color: var(--primary-d); letter-spacing: 0; }
+html[data-theme="dark"] .promises dt .tag { background: rgba(139,92,246,.2); color: #DDD6FE; }
+
+/* Filosofía: creencias y criterios */
+.beliefs { padding: 112px 0; }
+.beliefs .side { position: sticky; top: 40px; }
+.beliefs .side p { margin-top: 18px; font-size: 19px; max-width: 26em; }
+.beliefs .path li { grid-template-columns: 40px 1fr; padding: 28px 0; }
+.beliefs .path li:first-child { padding-top: 0; }
+.beliefs .path p { margin-top: 8px; font-size: 17px; }
+.choices { padding-bottom: 112px; }
+.choices table { margin-top: 36px; }
+.choices tbody th { width: 42%; font-weight: 550; color: var(--text); }
+.choices tbody td { color: var(--ink); font-weight: 650; }
+.choices tbody td .ic { color: var(--green); }
+.quote-band { background: var(--tint); }
+.quote-band p { color: var(--text); }
+
+/* Tarjetas para seguir leyendo */
+.doc-links { padding: 104px 0; }
+.doc-links.tight { padding: 88px 0; }
+.doc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
+.doc-cards a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card, #fff); color: var(--text); font-size: 16px; line-height: 1.5; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.doc-cards a:hover { border-color: var(--primary); box-shadow: 0 14px 32px rgba(46,16,101,.12); }
+.doc-cards .tile { width: 56px; height: 56px; border-radius: 15px; }
+.doc-cards .tile .ic { width: 26px; height: 26px; }
+.doc-cards b { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; color: var(--ink); font-size: 20px; letter-spacing: -.015em; }
+.doc-cards b .ic { width: 19px; height: 19px; color: var(--primary); transition: transform .15s; }
+.doc-cards a:hover b .ic { transform: translateX(4px); }
+html[data-theme="dark"] .doc-cards b .ic { color: #A78BFA; }
+
+@media (max-width: 1180px) { .climb { max-width: 560px; } }
+@media (max-width: 960px) {
+  .quote, .assure, .promises, .beliefs { padding: 76px 0; }
+  .route, .choices { padding-bottom: 76px; }
+  .doc-links, .doc-links.tight { padding: 68px 0; }
+  .trio { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 32px 26px; }
+  .trio li { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 20px; }
+  .trio .tile { grid-row: 1 / 3; }
+  .trio h3 { margin: 0 0 4px; }
+  .beliefs .side { position: static; }
+}
+@media (max-width: 560px) {
+  .climb { height: 270px; }
+  .climb i { width: 78px; height: 78px; border-radius: 20px; }
+  .climb > div { font-size: 14.5px; }
+  .climb > div:nth-of-type(2) { margin-bottom: 76px; } .climb > div:nth-of-type(3) { margin-bottom: 152px; }
+  .mosaic { grid-template-columns: minmax(0, 1fr); }
+  .mosaic > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 18px; }
+  .mosaic h3 { margin-top: 0; }
+  .pieces { width: 270px; gap: 9px; }
+  .pieces i { border-radius: 16px; } .pieces .lg { border-radius: 26px; }
+  .trio { padding: 26px 18px; }
+  .trio li { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; }
+  .trio .tile { width: 56px; height: 56px; border-radius: 15px; } .trio .tile .ic { width: 26px; height: 26px; }
+  .beliefs .path li { grid-template-columns: 26px 1fr; }
+  .choices tbody th { width: auto; }
+}
+/* Sobre el morado, la etiqueta conserva su fondo claro también en modo oscuro */
+html[data-theme="dark"] .mosaic .tag.wip { background: #FBEBCB; color: #7A4B06; }
+
+/* Barra principal: íconos fuera en escritorio y menú móvil por debajo de 1240 px (Visión y Misión caben como botones propios) */
+.nav > nav .ic { display: none; }
+@media (max-width: 1480px) {
+  .nav > nav { display: none; }
+  .nav > .btn-line { display: none; }
+  .menu { display: block; }
+}
+
+/* Pie: enlaces legales y de secciones */
+.foot-legal { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 6px 0 18px; }
+.foot-legal a { color: var(--primary-d); text-decoration: none; font-size: 15px; font-weight: 600; }
+.foot-legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-legal a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Páginas legales */
+.legal-hero { padding: 96px 0 64px; }
+.legal-hero h1 { margin: 22px 0 0; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -.03em; font-weight: 700; color: #fff; }
+.legal-meta { margin: 20px 0 0; font-size: 16px; color: #EDE9FE; }
+.legal-body { max-width: 820px; padding: 0 0 120px; }
+.draft { display: block; margin-bottom: 48px; padding: 18px 22px; border-radius: 16px; border: 1px solid #F5C25B; background: rgba(245,194,91,.14); color: var(--ink); font-size: 15px; line-height: 1.6; }
+.legal-sec { padding: 28px 0; border-top: 1px solid var(--line); }
+.legal-sec:first-of-type { border-top: 0; padding-top: 0; }
+.legal-sec h2 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 14px; font-size: 24px; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
+.legal-sec h2 span { font-size: 14px; font-weight: 700; letter-spacing: .1em; color: var(--primary); }
+.legal-sec p { margin: 0 0 14px; font-size: 17px; line-height: 1.75; color: var(--text); }
+.legal-sec a { color: var(--primary-d); }
+.ph { display: inline; padding: 1px 6px; border-radius: 6px; background: #FDE68A; color: #78350F; font-weight: 600; }
+
+/* Escritorio: nueve enlaces caben en 1200 px con separación más ajustada */
+
+
+/* Filosofía: sección dedicada a democratizar la tecnología */
+.democ-band { background: var(--grad); color: #fff; padding: clamp(88px, 11vw, 140px) 0; }
+.democ .sec-kicker { color: #fff; font-size: 14px; letter-spacing: .14em; opacity: .9; margin-bottom: 18px; }
+.democ blockquote { margin: 18px 0 0; max-width: 30ch; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; color: #fff; text-wrap: balance; }

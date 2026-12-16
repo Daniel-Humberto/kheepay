@@ -1,0 +1,11 @@
+Logos de bancos tomados de Wikimedia Commons (marcados como dominio público en Commons).
+Son marcas registradas de cada banco; se muestran solo para indicar que los clientes pagan desde la app de su banco.
+bbva.svg        https://commons.wikimedia.org/wiki/File:BBVA_2019.svg
+banorte.svg     https://commons.wikimedia.org/wiki/File:Logo_de_Banorte.svg
+santander.svg   https://commons.wikimedia.org/wiki/File:Banco_Santander_Logotipo.svg
+banamex.svg     https://commons.wikimedia.org/wiki/File:Logo_de_Banamex.svg
+hsbc.svg        https://commons.wikimedia.org/wiki/File:HSBC_logo_(2018).svg
+nu.svg          https://commons.wikimedia.org/wiki/File:Nubank_logo_2021.svg
+azteca.svg      https://commons.wikimedia.org/wiki/File:Logo_de_Banco_Azteca.svg
+scotiabank.svg  https://commons.wikimedia.org/wiki/File:Scotiabank_logo.svg
+hsbc.svg: se hizo transparente el cuadro blanco de fondo para que funcione en una sola tinta.

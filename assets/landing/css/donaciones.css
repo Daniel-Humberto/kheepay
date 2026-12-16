@@ -1,0 +1,135 @@
+/* Khee Pay · Donaciones (se carga después de landing.css y conocenos.css) */
+.give { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 400px); gap: 72px; align-items: center; padding: 88px 0 132px; }
+.give h1 { font-size: clamp(38px, 4.8vw, 66px); line-height: 1.04; }
+.give .intro { margin-top: 26px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 34em; color: #EDE9FE; }
+.perks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.perks li { display: flex; align-items: center; gap: 9px; padding: 9px 16px 9px 13px; border-radius: 99px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #fff; font-size: 16px; }
+.perks .ic { width: 20px; height: 20px; color: #DDD6FE; }
+
+.qr-card { background: #fff; color: var(--text); border-radius: 24px; padding: 28px; text-align: center; box-shadow: 0 24px 48px rgba(24,6,64,.34); }
+.qr-card h2 { font-size: 25px; letter-spacing: -.025em; }
+.qr-card > p { margin-top: 6px; font-size: 16px; line-height: 1.45; }
+.qr-box { margin: 20px auto; width: 100%; max-width: 290px; aspect-ratio: 1; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
+.qr-box img { width: 100%; height: 100%; object-fit: contain; }
+.qr-empty { border: 2px dashed #B9A6EE; background: #FAF8FF; padding: 24px; align-content: center; gap: 10px; color: var(--primary-d); }
+.qr-empty .ic { width: 52px; height: 52px; stroke-width: 1.5; }
+.qr-empty b { font-size: 19px; color: var(--ink); }
+.qr-empty span { font-size: 15px; line-height: 1.4; color: var(--text); }
+.qr-data { text-align: left; border-top: 1px solid var(--line); }
+.qr-data div { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.qr-data dd { color: var(--ink); font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.save { width: 100%; background: var(--primary); color: #fff; }
+.save:hover { background: var(--primary-d); }
+.save:not([hidden]) ~ .copy { margin-top: 10px; background: var(--tint); color: var(--primary-d); }
+.qr-data:not([hidden]) + .save { margin-top: 18px; }
+.copy { width: 100%; margin-top: 18px; background: var(--primary); color: #fff; font-family: inherit; cursor: pointer; }
+.copy:hover { background: var(--primary-d); }
+
+/* Cómo donar */
+.how { padding: 104px 0; }
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 48px 32px 44px; counter-reset: s; }
+.screens > li { counter-increment: s; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.screens > li:not(:last-child)::before { content: ""; position: absolute; top: 135px; left: 50%; width: calc(100% + 28px); border-top: 2px dashed #9A86D6; }
+.screen { position: relative; width: 178px; height: 270px; padding: 22px 16px; border-radius: 28px; border: 6px solid #1B0A3D; background: #fff; box-shadow: 0 18px 36px rgba(46,16,101,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.screen small { font-size: 14px; color: #625D75; }
+.screen strong { display: flex; align-items: center; font-size: 34px; line-height: 1; letter-spacing: -.03em; color: var(--ink); }
+.screen strong i { width: 3px; height: 32px; margin-left: 5px; border-radius: 2px; background: var(--primary); }
+.screen .thanks { font-size: 26px; }
+.scan { width: 124px; height: 124px; display: grid; place-items: center; color: var(--deep); border-radius: 18px;
+  background: linear-gradient(var(--primary), var(--primary)) 0 0 / 26px 4px, linear-gradient(var(--primary), var(--primary)) 0 0 / 4px 26px, linear-gradient(var(--primary), var(--primary)) 100% 0 / 26px 4px, linear-gradient(var(--primary), var(--primary)) 100% 0 / 4px 26px,
+    linear-gradient(var(--primary), var(--primary)) 0 100% / 26px 4px, linear-gradient(var(--primary), var(--primary)) 0 100% / 4px 26px, linear-gradient(var(--primary), var(--primary)) 100% 100% / 26px 4px, linear-gradient(var(--primary), var(--primary)) 100% 100% / 4px 26px; background-repeat: no-repeat; }
+.scan .ic { width: 84px; height: 84px; stroke-width: 1.6; }
+.keys { display: grid; grid-template-columns: repeat(3, 36px); gap: 7px; margin-top: 4px; }
+.keys span { height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--tint); color: #4C1D95; font-weight: 650; font-size: 15px; }
+.okay { width: 84px; height: 84px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; }
+.okay .ic { width: 44px; height: 44px; stroke-width: 2.4; }
+.screens h3 { display: flex; align-items: center; gap: 11px; margin-top: 28px; font-size: 21px; }
+.screens h3::before { content: counter(s); flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 16px; letter-spacing: 0; }
+.screens p { margin-top: 8px; max-width: 19em; font-size: 16px; line-height: 1.5; }
+.safe { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding: 18px 22px; border-radius: 14px; background: #E3F5EC; color: #134E3A; font-size: 16px; line-height: 1.5; }
+.safe .ic { width: 28px; height: 28px; color: var(--green); }
+
+/* Hasta dónde llega */
+.reach .flow { margin-top: 56px; }
+.uses { margin-top: 72px; padding-top: 48px; border-top: 1px solid #DCD7E8; }
+.uses ul { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; margin-top: 28px; }
+.uses li, .other li { display: flex; gap: 18px; }
+.uses li > .ic { width: 30px; height: 30px; color: var(--primary); }
+.uses b { color: var(--ink); font-size: 18px; }
+.uses p { margin-top: 2px; }
+
+/* Carta */
+.letter { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 72px; align-items: center; padding: 112px 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mini { aspect-ratio: 4 / 5; border-radius: 22px; background: #E9E4F3; overflow: hidden; border: 5px solid #fff; box-shadow: 0 16px 36px rgba(46,16,101,.16); }
+.mini:first-child { margin-bottom: 56px; }
+.mini + .mini { margin-top: 56px; }
+.mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; mix-blend-mode: multiply; }
+.letter .prose { margin-top: 24px; }
+.sign { margin-top: 24px; font-size: 20px; font-weight: 700; color: var(--ink); }
+.letter .more { margin-top: 10px; }
+
+/* Sin dinero */
+.other ul { border-top: 0; }
+.other li { padding: 22px 0; border-top: 1px solid #D5C9F6; align-items: flex-start; }
+.other li:first-child { border-top: 0; padding-top: 4px; }
+.other li > .ic { color: var(--primary-d); width: 26px; height: 26px; margin-top: 2px; }
+.other b { color: var(--deep); font-size: 19px; }
+@media (min-width: 961px) { .flow.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .give { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 28px 0 60px; }
+  .qr-card { width: 100%; max-width: 440px; justify-self: center; }
+  .how, .letter { padding: 76px 0; }
+  .letter { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .duo { max-width: 340px; gap: 12px; }
+  .mini:first-child { margin-bottom: 32px; } .mini + .mini { margin-top: 32px; }
+  .uses { margin-top: 40px; padding-top: 36px; }
+  .uses ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .reach .flow { margin-top: 36px; }
+}
+@media (max-width: 560px) { .qr-card { padding: 24px 20px; } }
+@media (max-width: 760px) {
+  .screens { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 26px 18px 10px; }
+  .screens > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; text-align: left; justify-items: start; padding-bottom: 30px; }
+  .screens > li:not(:last-child)::before { top: 0; bottom: 0; left: 55px; width: 0; border-top: 0; border-left: 2px dashed #9A86D6; }
+  .screen { grid-row: 1 / 3; width: 112px; height: 156px; padding: 10px 6px; border-width: 4px; border-radius: 20px; gap: 7px; }
+  .screen small { font-size: 12px; text-align: center; line-height: 1.25; }
+  .scan { width: 76px; height: 76px; background-size: 17px 3px, 3px 17px, 17px 3px, 3px 17px, 17px 3px, 3px 17px, 17px 3px, 3px 17px; border-radius: 6px; } .scan .ic { width: 52px; height: 52px; }
+  .screen strong { font-size: 23px; } .screen strong i { height: 22px; } .screen .thanks { font-size: 18px; }
+  .keys { grid-template-columns: repeat(3, 24px); gap: 4px; margin: 0; } .keys span { height: 20px; border-radius: 6px; font-size: 12px; }
+  .okay { width: 52px; height: 52px; } .okay .ic { width: 28px; height: 28px; }
+  .screens h3 { margin-top: 12px; font-size: 19px; gap: 9px; } .screens h3::before { width: 28px; height: 28px; font-size: 15px; }
+  .screens p { margin-top: 6px; }
+  .safe { align-items: flex-start; padding: 16px 18px; }
+}
+
+/* Modo oscuro: Donaciones. El QR conserva fondo blanco para poder escanearse. */
+html[data-theme="dark"] .qr-empty { background: var(--card); }
+html[data-theme="dark"] .keys span { background: #1C1C20; color: var(--lilac); }
+html[data-theme="dark"] .safe { background: rgba(74,222,155,.12); }
+html[data-theme="dark"] .mini { background: #1C1C20; border-color: var(--card); }
+
+/* Modo oscuro: fotos del equipo sin fundirse con el fondo */
+html[data-theme="dark"] .mini { background: #1C1C20; }
+html[data-theme="dark"] .mini img { mix-blend-mode: normal; filter: grayscale(1) brightness(1.25) contrast(1.05); }
+
+/* Modo oscuro: revisión de contraste */
+html[data-theme="dark"] .qr-card { background: var(--card); border: 1px solid #35353C; }
+html[data-theme="dark"] .qr-box:not(.qr-empty) { background: #fff; padding: 10px; }
+html[data-theme="dark"] .qr-empty { background: #17151F; border-color: #6D5BA8; }
+html[data-theme="dark"] .save, html[data-theme="dark"] .copy { background: #7C3AED; color: #fff; }
+html[data-theme="dark"] .save:hover, html[data-theme="dark"] .copy:hover { background: #6D28D9; color: #fff; }
+html[data-theme="dark"] .save:not([hidden]) ~ .copy { background: rgba(139,92,246,.2); color: #DDD6FE; }
+html[data-theme="dark"] .screen { background: #17171B; border-color: #3F3A52; box-shadow: 0 18px 36px rgba(0,0,0,.5); }
+html[data-theme="dark"] .screen small { color: var(--muted); }
+html[data-theme="dark"] .scan { color: #DDD6FE; }
+html[data-theme="dark"] .okay { background: #087A54; }
+html[data-theme="dark"] .safe { color: #B6F0D6; border: 1px solid rgba(74,222,155,.25); }
+html[data-theme="dark"] .uses, html[data-theme="dark"] .other li { border-color: #2F2A45; }
+html[data-theme="dark"] .uses li > .ic { color: #A78BFA; }
+html[data-theme="dark"] .other b { color: var(--ink); }
+html[data-theme="dark"] .mini { isolation: isolate; background: linear-gradient(180deg, #D6CBF5 0%, #A78BFA 100%); border-color: #2A2A31; }
+html[data-theme="dark"] .mini img { mix-blend-mode: multiply; filter: none; }
+
+/* Retratos recortados (fondo transparente): la foto conserva sus tonos y el color queda solo detrás */
+.mini img, html[data-theme="dark"] .mini img { mix-blend-mode: normal; filter: none; }

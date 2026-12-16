@@ -1,0 +1,146 @@
+/* Tienda pública de solo lectura (tienda.php): estilo neutro para cualquier negocio.
+   Variables --brand, --on-brand y --brand-text las define tienda.php según el color de marca (contraste AA calculado en servidor). */
+:root {
+  --ink: #1F2328; --muted: #5B636B; --line: #E5E7EB; --paper: #FFFFFF; --accent: #0F766E;
+  --page: #F7F8FA; --focus: #1F2328; --gutter: 16px; --target: 44px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 1rem/1.55 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--page);
+  min-width: 0; overflow-wrap: anywhere; }
+img, figure { max-width: 100%; }
+
+/* Sin scroll horizontal del body: los contenedores pueden encogerse y el carrusel scrollea solo. */
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--gutter); min-width: 0; }
+header.wrap { padding-top: 36px; }
+header h1 { margin: 0; font-size: 1.9rem; }
+header p { margin: 4px 0 0; color: var(--muted); }
+main.wrap { padding-top: 24px; padding-bottom: 24px; }
+
+/* Lista de tarjetas (otras vistas): ancho fluido, nunca más ancho que el contenedor. */
+.store-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.store-item { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.store-item h2 { margin: 0; font-size: 1.1rem; }
+.store-item p { margin: 0; color: var(--muted); flex: 1; }
+.store-item strong { color: var(--accent); font-size: 1.1rem; }
+.legal { color: var(--muted); font-size: 0.875rem; padding-bottom: 40px; }
+
+/* Plantilla genérica: cabecera con color de marca, carrusel de productos y estado vacío */
+.store-head { background: var(--brand); color: var(--on-brand); padding: 28px 0; }
+/* Móvil: la cabecera apila el distintivo sobre el texto. */
+.store-head-inner { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-width: 0; }
+.store-head h1 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.store-head .headline { margin: 4px 0 0; color: inherit; }
+.store-head .intro { margin: 4px 0 0; font-size: 1rem; color: inherit; }
+.badge { width: 56px; height: 56px; border-radius: 14px; background: #FFFFFF; color: var(--brand-text);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; flex: none; }
+
+/* Carrusel: scroll horizontal con snap; el foco se ve con un contorno de alto contraste. */
+.carousel { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter); padding: 24px 4px; -webkit-overflow-scrolling: touch; }
+.carousel:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.card-product { flex: 0 0 min(260px, 80vw); min-width: 0; scroll-snap-align: start; background: #FFFFFF; border: 1px solid var(--line);
+  border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.card-product h2 { margin: 0; font-size: 1.05rem; }
+.card-product p { margin: 0; color: var(--muted); flex: 1; }
+.price { color: var(--brand-text); font-size: 1.125rem; font-weight: 700; }
+.empty { text-align: center; padding: 48px 0; }
+.muted { color: var(--muted); }
+
+/* Controles interactivos: área táctil mínima de 44 px y foco visible. */
+a, button, [tabindex]:not([tabindex="-1"]) { min-width: var(--target); min-height: var(--target); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Foto del producto dentro del carrusel; el crédito del autor queda visible si la foto es de licencia libre */
+.card-photo { margin: 0; }
+.card-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #F3F4F6; }
+.card-photo figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 4px; }
+
+/* Tablet (≥640 px): más aire lateral y cabecera en fila. */
+@media (min-width: 640px) {
+  :root { --gutter: 32px; }
+  header h1 { font-size: 2.2rem; }
+  .store-head-inner { flex-direction: row; align-items: center; gap: 20px; }
+  .store-head h1 { font-size: 1.9rem; }
+  .card-product { flex-basis: 260px; }
+}
+
+/* Escritorio (≥1024 px): cabecera y tipografía algo mayores; el contenido sigue centrado en 960 px. */
+@media (min-width: 1024px) {
+  header.wrap { padding-top: 48px; }
+  .store-head { padding: 40px 0; }
+  .store-head h1 { font-size: 2.4rem; }
+  .store-head .intro { font-size: 1.0625rem; }
+  .price { font-size: 1.25rem; }
+  .carousel { padding-top: 32px; padding-bottom: 32px; }
+}
+
+/* Barras de desplazamiento invisibles: todo se sigue desplazando con rueda, dedo o teclado */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Barra superior con acceso al portal */
+.store-top { border-bottom: 1px solid rgba(0,0,0,.08); background: #fff; }
+.store-top-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 12px; }
+.store-top-brand { font-weight: 700; color: var(--brand); }
+.store-top-link { color: var(--brand); text-decoration: none; font-weight: 600; padding: 8px 14px; border: 1px solid var(--brand); border-radius: 999px; }
+.store-top-link:hover, .store-top-link:focus-visible { background: var(--brand); color: var(--on-brand); }
+
+/* Fuentes del diseño publicado: autoalojadas (OFL, ver assets/fonts/*/OFL.txt). Solo se descargan si se usan. */
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces/Fraunces-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfairdisplay/PlayfairDisplay-Variable.ttf") format("truetype"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/spacegrotesk/SpaceGrotesk-Variable.ttf") format("truetype"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito/Nunito-Variable.ttf") format("truetype"); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/sourcesans3/SourceSans3-Variable.ttf") format("truetype"); font-weight: 200 900; font-style: normal; font-display: swap; }
+
+/* Diseño publicado (StoreDesign v1): tipografía, alineación y plantillas. Las variables las fija tienda.php. */
+body { font-family: var(--font-body, system-ui), "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { font-family: var(--font-head, system-ui), "Segoe UI", Roboto, sans-serif; }
+.align-center .store-head-inner { align-items: center; text-align: center; }
+.store-head-text { min-width: 0; }
+.tagline { margin: 6px 0 0; font-style: italic; }
+.hero-photo { margin: 0; width: 100%; }
+.hero-photo img { display: block; width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; }
+.tpl-boutique h1 { letter-spacing: 0.02em; }
+.tpl-boutique .card-product { border-radius: 20px; }
+.tpl-vitrina .card-photo img { aspect-ratio: 1 / 1; }
+.tpl-menu .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+.tpl-menu .card-product { flex-direction: row; align-items: center; }
+.tpl-menu .card-photo { width: 96px; flex: none; margin: 0; }
+.card-poster { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.card-poster h2, .card-poster p, .card-poster .price { color: var(--on-brand); }
+.card-ticket { border-style: dashed; }
+
+/* Secciones: destacados/galería, texto libre, preguntas y contacto */
+.sec { padding: 24px 0 8px; }
+.sec-title { margin: 0 0 12px; font-size: 1.4rem; }
+.prose { margin: 0; white-space: pre-line; }
+.gallery-grid { display: grid; gap: 16px; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); padding: 16px 0; }
+@media (max-width: 479px) { .gallery-grid { grid-template-columns: minmax(0, 1fr); } }
+details { background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; padding: 0 16px; margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 600; min-height: var(--target); display: flex; align-items: center; }
+details p { margin: 0 0 12px; color: var(--muted); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-link { display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--brand-text); font-weight: 600; }
+.card-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Pedido: carrito simple, cantidades y pago */
+.btn-add, .btn-pay { background: var(--brand); color: var(--on-brand); border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-pay { min-height: 48px; width: 100%; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-remove { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer; }
+.cart { background: #FFFFFF; border-top: 1px solid var(--line); padding: 20px 0 28px; }
+.cart h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.cart-empty, .cart-msg { color: var(--muted); }
+.cart-msg { min-height: 1.5em; color: var(--ink); }
+.cart-lines { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.cart-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.cart-name { flex: 1 1 100%; min-width: 0; font-weight: 600; }
+.cart-amount { margin-left: auto; font-weight: 700; }
+.qty { display: inline-flex; align-items: center; gap: 8px; }
+.qty button { width: var(--target); height: var(--target); border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--ink); font: inherit; font-size: 1.1rem; cursor: pointer; }
+.cart-total { margin: 8px 0 0; font-size: 1.1rem; }
+.cart-form { display: grid; gap: 8px; margin-top: 12px; }
+.cart-form textarea { width: 100%; max-width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
