@@ -1,0 +1,6 @@
+# Override "solo local": publica la web SOLO en loopback (127.0.0.1). Nada queda expuesto a la red.
+# Lo activa ./khee.sh (variable COMPOSE_FILE en .env). Puerto configurable con KHEE_LOCAL_PORT.
+services:
+  web:
+    ports:
+      - "127.0.0.1:${KHEE_LOCAL_PORT:-8180}:80"

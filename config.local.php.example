@@ -1,0 +1,5 @@
+<?php
+// Copia este archivo como config.local.php (no se versiona).
+// Pega aquí una llave creada en  Mi negocio > Llaves de API e integración.
+// La usa demo-tienda.php para crear cobros con POST /v1/charges.
+define('KHEE_DEMO_API_KEY', 'sk_live_PEGA_TU_LLAVE_AQUI');

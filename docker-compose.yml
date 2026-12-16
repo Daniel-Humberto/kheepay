@@ -1,0 +1,77 @@
+# Khee Pay V4. Lo normal es usar el gestor:  ./khee.sh install
+# (genera .env y backend/.env, elige el modo de acceso y levanta todo).
+# A mano:  cp .env.example .env; cp backend/.env.example backend/.env; rellena los secretos;
+#   docker compose up -d --build
+# El nombre de proyecto NO debe ser `khee-pay` (es el de V3 y recrearía su base de datos).
+name: khee-pay-v5
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: khee_pay
+      POSTGRES_USER: khee
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U khee -d khee_pay"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+      target: prod
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      ENV: ${KHEE_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://khee:${POSTGRES_PASSWORD}@db:5432/khee_pay
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Define PUBLIC_BASE_URL en .env (ejecuta ./khee.sh install)}
+      CORS_ORIGINS: ${PUBLIC_BASE_URL}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      KHEE_API_URL: http://api:8000
+      # 1 detrás de Cloudflare/proxy (confía en CF-Connecting-IP); 0 en modo solo local
+      KHEE_BEHIND_PROXY: ${KHEE_BEHIND_PROXY:-1}
+      KHEE_CANONICAL_HOST: ${DOMAIN:-}
+      KHEE_DEMO_API_KEY: ${KHEE_DEMO_API_KEY:-}
+    depends_on:
+      - api
+
+  # Cloudflare Tunnel con dominio propio (perfil `tunnel`). No se publica ningún puerto en el host.
+  tunnel:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:2026.9.1
+    restart: unless-stopped
+    # Corre con el UID del dueño de las credenciales (archivo 400 que deja `./khee.sh install`).
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.yml", "run"]
+    volumes:
+      - ./deploy/cloudflared/config.yml:/etc/cloudflared/config.yml:ro
+      - ./deploy/cloudflared/.state/credentials.json:/etc/cloudflared/credentials.json:ro
+    depends_on:
+      - web
+      - api
+
+  # Túnel rápido gratis y sin cuenta (perfil `quicktunnel`): URL https://*.trycloudflare.com
+  # que CAMBIA en cada reinicio del contenedor. Para pruebas; no para producción.
+  quicktunnel:
+    profiles: ["quicktunnel"]
+    image: cloudflare/cloudflared:2026.9.1
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "--url", "http://web:80"]
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
